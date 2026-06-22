@@ -1,5 +1,7 @@
 package com.studytracker;
 
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.util.List;
 import java.util.Scanner;
 
@@ -25,7 +27,10 @@ public class Main {
                 case "3" -> completeTask();
                 case "4" -> deleteTask();
                 case "5" -> searchTasks();
-                case "0" -> running = false;
+                case "0" -> {
+                    taskService.saveTasks();
+                    running = false;
+                }
                 default -> System.out.println("请输入菜单中存在的编号。");
             }
         }
@@ -44,15 +49,13 @@ public class Main {
         System.out.print("请选择：");
     }
 
-    private void addTask() {
+    private void addTask()  {
         System.out.print("任务标题：");
         String title = scanner.nextLine().trim();
-
         if (title.isBlank()) {
             System.out.println("任务标题不能为空。");
             return;
         }
-
         Task task = taskService.addTask(title);
         System.out.println("已添加：" + task);
     }
@@ -107,6 +110,7 @@ public class Main {
             tasks.forEach(System.out::println);
         }
     }
+
 
 }
 

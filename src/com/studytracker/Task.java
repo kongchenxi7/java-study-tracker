@@ -1,14 +1,20 @@
 package com.studytracker;
 
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class Task {
     private final int id;
     private final String title;
     private boolean completed;
+    private LocalDateTime createdAt;
 
     public Task(int id, String title) {
         this.id = id;
         this.title = title;
         this.completed = false;
+        this.createdAt = LocalDateTime.now();
     }
 
     public int getId() {
@@ -17,6 +23,10 @@ public class Task {
 
     public String getTitle() {
         return title;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
     public boolean isCompleted() {
@@ -30,7 +40,27 @@ public class Task {
     @Override
     public String toString() {
         String status = completed ? "已完成" : "进行中";
-        return "%d. [%s] %s".formatted(id, status, title);
+        String timeStr = createdAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+        return "%d. [%s] %s (%s)".formatted(id, status, title, timeStr);
     }
+
+    public String toFileFormat(){
+        return id + "," + title + "," + completed + "," + createdAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+    }
+
+    public static Task fromFileFormat(String line) {
+        String parts[] = line.split(",", 4);
+        if(parts.length != 4){
+            throw new IllegalArgumentException("Invalid line format: " + line);
+        }
+        int id = Integer.parseInt(parts[0]);
+        String title = parts[1];
+        boolean completed = Boolean.parseBoolean(parts[2]);
+        Task task = new Task(id, title);
+        task.completed = completed;
+        task.createdAt = LocalDateTime.parse(parts[3], DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+        return task;
+    }
+
 }
 
