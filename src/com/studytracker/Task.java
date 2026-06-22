@@ -1,8 +1,10 @@
 package com.studytracker;
 
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Base64;
 
 public class Task {
     private final int id;
@@ -45,7 +47,8 @@ public class Task {
     }
 
     public String toFileFormat(){
-        return id + "," + title + "," + completed + "," + createdAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+        String encodedTitle = Base64.getEncoder().encodeToString(title.getBytes(StandardCharsets.UTF_8));
+        return id + "," + encodedTitle + "," + completed + "," + createdAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
     }
 
     public static Task fromFileFormat(String line) {
@@ -54,8 +57,11 @@ public class Task {
             throw new IllegalArgumentException("Invalid line format: " + line);
         }
         int id = Integer.parseInt(parts[0]);
-        String title = parts[1];
+        String title = new String(Base64.getDecoder().decode(parts[1]), StandardCharsets.UTF_8);
         boolean completed = Boolean.parseBoolean(parts[2]);
+        if (completed != true && completed != false) {
+            throw new IllegalArgumentException("Invalid completed value: " + parts[2]);
+        }
         Task task = new Task(id, title);
         task.completed = completed;
         task.createdAt = LocalDateTime.parse(parts[3], DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));

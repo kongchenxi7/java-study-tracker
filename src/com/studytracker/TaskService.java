@@ -11,11 +11,7 @@ public class TaskService {
     private int nextId = 1;
 
     public TaskService() {
-       try {
-           loadTasks();
-       } catch (IOException e) {
-           System.err.println("初始化加载任务失败: " + e.getMessage());
-       }
+       loadTasks();
     }
     public Task addTask(String title) {
         Task task = new Task(nextId++, title);
@@ -52,9 +48,7 @@ public class TaskService {
     }
 
     public void saveTasks(){
-        PrintWriter writer = null;
-        try {
-            writer = new PrintWriter(new FileWriter("data/tasks.txt"));
+        try(PrintWriter writer = new PrintWriter(new FileWriter("data/tasks.txt"))) {
             for(Task task : tasks){
                 writer.println(task.toFileFormat());
             }
@@ -62,33 +56,35 @@ public class TaskService {
         } catch (IOException e) {
             //throw new RuntimeException(e);
             System.err.println("保存任务失败: " + e.getMessage());
-        }finally {
-            writer.close();
         }
     }
 
-    public void loadTasks() throws IOException {
+    public void loadTasks() {
         File file = new File("data/tasks.txt");
         if(!file.exists()){
             return;
         }
-        BufferedReader reader = null;
-        try {
-           reader = new BufferedReader(new FileReader(file));
-           String line;
-           while((line = reader.readLine()) != null){
-               if(line.startsWith("NEXT_ID:")){
-                   nextId = Integer.parseInt(line.substring(8));
-               }else{
-                   Task task = Task.fromFileFormat(line);
-                   tasks.add(task);
-               }
-           }
+        try(BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            int lineNumber = 0;
+
+            while ((line = reader.readLine()) != null) {
+                lineNumber++;
+
+                if (line.isBlank()) {
+                    continue;
+                }
+
+                try {
+                    Task task = Task.fromFileFormat(line);
+                    tasks.add(task);
+                } catch (RuntimeException exception) {
+                    System.err.printf("跳过第 %d 行损坏数据：%s%n", lineNumber, exception.getMessage());
+                }
+            }
         } catch (IOException e) {
             //throw new RuntimeException(e);
             System.err.println("加载任务失败: " + e.getMessage());
-        }finally {
-            reader.close();
         }
     }
 }
