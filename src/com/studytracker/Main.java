@@ -81,7 +81,8 @@ public class Main {
         } catch (NumberFormatException exception) {
             System.out.println("任务编号必须是整数。");
         }*/
-        int id = taskService.processTaskId(input);
+        int id = processTaskId(input);
+        if (id == 0) return;
         boolean completed = taskService.completeTask(id);
         System.out.println(completed ? "任务已完成。" : "没有找到该任务。");
     }
@@ -97,7 +98,8 @@ public class Main {
         } catch (NumberFormatException exception) {
             System.out.println("任务编号必须是整数。");
         }*/
-        int id = taskService.processTaskId(input);
+        int id = processTaskId(input);
+        if (id == 0) return;
         boolean deleted = taskService.deleteTask(id);
         System.out.println(deleted ? "任务已删除。" : "没有找到该任务。");
     }
@@ -114,6 +116,16 @@ public class Main {
             System.out.println("没有找到匹配的任务。");
         } else {
             tasks.forEach(System.out::println);
+        }
+    }
+
+    public int processTaskId(String input) {
+        try {
+            int id = Integer.parseInt(input);
+            return id;
+        } catch (NumberFormatException exception) {
+            System.out.println("任务编号必须是整数。");
+            return 0;
         }
     }
 

@@ -37,15 +37,6 @@ public class TaskService {
         return tasks.removeIf(task -> task.getId() == id);
     }
 
-    public int processTaskId(String input) {
-        try {
-            int id = Integer.parseInt(input);
-            return id;
-        } catch (NumberFormatException exception) {
-            System.out.println("任务编号必须是整数。");
-        }
-    }
-
     public List<Task> searchTasks(String keyword) {
         List<Task> searchedTasks = new ArrayList<>();
         for (Task task : tasks) {
