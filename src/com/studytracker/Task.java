@@ -58,7 +58,7 @@ public class Task {
         }
         int id = Integer.parseInt(parts[0]);
         String title = new String(Base64.getDecoder().decode(parts[1]), StandardCharsets.UTF_8);
-        if (parts[2].equals("true") && !parts[2].equals("false")) {
+        if (!parts[2].equals("true") && !parts[2].equals("false")) {
             throw new IllegalArgumentException("Invalid completed value: " + parts[2]);
         }
         boolean completed = Boolean.parseBoolean(parts[2]);
