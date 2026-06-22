@@ -58,10 +58,10 @@ public class Task {
         }
         int id = Integer.parseInt(parts[0]);
         String title = new String(Base64.getDecoder().decode(parts[1]), StandardCharsets.UTF_8);
-        boolean completed = Boolean.parseBoolean(parts[2]);
-        if (completed != true && completed != false) {
+        if (parts[2].equals("true") && !parts[2].equals("false")) {
             throw new IllegalArgumentException("Invalid completed value: " + parts[2]);
         }
+        boolean completed = Boolean.parseBoolean(parts[2]);
         Task task = new Task(id, title);
         task.completed = completed;
         task.createdAt = LocalDateTime.parse(parts[3], DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));

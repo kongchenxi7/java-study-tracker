@@ -76,8 +76,12 @@ public class TaskService {
                 }
 
                 try {
-                    Task task = Task.fromFileFormat(line);
-                    tasks.add(task);
+                    if (line.startsWith("NEXT_ID:")) {
+                        nextId = Integer.parseInt(line.substring(8));
+                    }else {
+                        Task task = Task.fromFileFormat(line);
+                        tasks.add(task);
+                    }
                 } catch (RuntimeException exception) {
                     System.err.printf("跳过第 %d 行损坏数据：%s%n", lineNumber, exception.getMessage());
                 }
