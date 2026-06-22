@@ -96,6 +96,10 @@ public class Main {
     private void searchTasks() {
         System.out.print("请输入关键词：");
         String keyword = scanner.nextLine().trim();
+        if (keyword.isBlank()) {
+            System.out.println("关键词不能为空。");
+            return;
+        }
         List<Task> tasks = taskService.searchTasks(keyword);
         if (tasks.isEmpty()) {
             System.out.println("没有找到匹配的任务。");
