@@ -1,7 +1,5 @@
 package com.studytracker;
 
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.util.List;
 import java.util.Scanner;
 
@@ -73,15 +71,7 @@ public class Main {
     private void completeTask() {
         System.out.print("要完成的任务编号：");
         String input = scanner.nextLine().trim();
-
-       /* try {
-            int id = Integer.parseInt(input);
-            boolean completed = taskService.completeTask(id);
-            System.out.println(completed ? "任务已完成。" : "没有找到该任务。");
-        } catch (NumberFormatException exception) {
-            System.out.println("任务编号必须是整数。");
-        }*/
-        int id = processTaskId(input);
+        Integer id = processTaskId(input);
         if (id == 0) return;
         boolean completed = taskService.completeTask(id);
         System.out.println(completed ? "任务已完成。" : "没有找到该任务。");
@@ -90,16 +80,8 @@ public class Main {
     private void deleteTask() {
         System.out.print("要删除的任务编号：");
         String input = scanner.nextLine().trim();
-
-        /*try {
-            int id = Integer.parseInt(input);
-            boolean deleted = taskService.deleteTask(id);
-            System.out.println(deleted ? "任务已删除。" : "没有找到该任务。");
-        } catch (NumberFormatException exception) {
-            System.out.println("任务编号必须是整数。");
-        }*/
-        int id = processTaskId(input);
-        if (id == 0) return;
+        Integer id = processTaskId(input);
+        if (id == null) return;
         boolean deleted = taskService.deleteTask(id);
         System.out.println(deleted ? "任务已删除。" : "没有找到该任务。");
     }
@@ -119,13 +101,12 @@ public class Main {
         }
     }
 
-    public int processTaskId(String input) {
+    private Integer processTaskId(String input) {
         try {
-            int id = Integer.parseInt(input);
-            return id;
+            return Integer.parseInt(input);
         } catch (NumberFormatException exception) {
             System.out.println("任务编号必须是整数。");
-            return 0;
+            return null;
         }
     }
 
