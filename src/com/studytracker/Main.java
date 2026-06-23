@@ -72,7 +72,7 @@ public class Main {
         System.out.print("要完成的任务编号：");
         String input = scanner.nextLine().trim();
         Integer id = processTaskId(input);
-        if (id == 0) return;
+        if (id == null) return;
         boolean completed = taskService.completeTask(id);
         System.out.println(completed ? "任务已完成。" : "没有找到该任务。");
     }
